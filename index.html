@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escape Room — Copa do Mundo & Análise Combinatória</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="stone-bg"></div>
+
+<!-- ═══════════════ TELA INICIAL ═══════════════ -->
+<div class="screen active" id="screen-start">
+  
+  <p class="sub-title">análise combinatória na Copa do Mundo</p>
+
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <span class="flame ornament-center">⚽</span>
+    <div class="ornament-line"></div>
+  </div>
+
+  <div class="lore-box"><br>
+    Para montar o time dos sonhos, você deve superar <strong>5 fases</strong><br>
+    de desafios de <em>Análise Combinatória</em> inspirados no futebol.<br><br>
+    Mas cuidado — você possui apenas <strong style="color:var(--red-err)">três vidas</strong>.
+  </div>
+
+  <div class="phase-map" id="start-map">
+    <div class="phase-node" id="map-1">I</div>
+    <div class="phase-connector"></div>
+    <div class="phase-node" id="map-2">II</div>
+    <div class="phase-connector"></div>
+    <div class="phase-node" id="map-3">III</div>
+    <div class="phase-connector"></div>
+    <div class="phase-node" id="map-4">IV</div>
+    <div class="phase-connector"></div>
+    <div class="phase-node" id="map-5">V</div>
+  </div>
+
+  <button class="btn" onclick="startGame()">⚽ Entrar em Campo ⚽</button>
+</div>
+
+<!-- ═══════════════ TELA DE JOGO ═══════════════ -->
+<div class="screen" id="screen-game">
+  <div class="room-header">
+    <p class="room-number" id="room-number">Sala I • Enigma 1 de 5</p>
+    <h2 class="room-name" id="room-name">A Câmara das Combinações</h2>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+
+  <div class="question-card">
+    <p class="q-counter" id="q-counter">Nível 1 — Fundamentos</p>
+    <p class="q-text" id="q-text"></p>
+    <div class="options" id="options-container"></div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ TELA FASE CONCLUÍDA ═══════════════ -->
+<div class="screen" id="screen-phase-clear">
+  <div class="result-icon">🗝️</div>
+  <h2 class="result-title" id="phase-clear-title">Sala Desbloqueada!</h2>
+  <p class="result-sub" id="phase-clear-sub">Você decifrou todos os enigmas desta câmara.</p>
+  <div class="result-stats" id="phase-clear-stats"></div>
+  <button class="btn" id="phase-clear-btn" onclick="nextPhase()">Avançar para a próxima sala →</button>
+</div>
+
+<!-- ═══════════════ TELA DE VITÓRIA FINAL ═══════════════ -->
+<div class="screen" id="screen-win">
+  <div class="flames-row">
+    <span class="flame">🏆</span><span class="flame">⭐</span><span class="flame">🇧🇷</span>
+    <span class="flame">⭐</span><span class="flame">🏆</span>
+  </div>
+  <div class="result-icon">🏆</div>
+  <h2 class="result-title">Brasil Campeão! 🏆</h2>
+  <p class="result-sub">Você superou todos os desafios e ajudou a Seleção a erguer a taça! Você dominou a Análise Combinatória e provou que matemática e futebol andam juntos.</p>
+  <div class="result-stats" id="win-stats"></div>
+  <button class="btn" onclick="restartGame()">⚽ Jogar Novamente ⚽</button>
+</div>
+
+<!-- ═══════════════ TELA DE DERROTA ═══════════════ -->
+<div class="screen" id="screen-lose">
+  <div class="result-icon">😢</div>
+  <h2 class="result-title" style="color:var(--red-err)">Eliminado nas Oitavas!</h2>
+  <p class="result-sub">Suas três vidas se esgotaram. Como diria o comentarista: "O Brasil foi corajoso, mas saiu antes do tempo!"</p>
+  <div class="result-stats" id="lose-stats"></div>
+  <button class="btn danger" onclick="restartGame()">↩ Tentar Novamente</button>
+</div>
+
+<!-- ═══════════════ HUD ═══════════════ -->
+<div id="hud">
+  <span class="hud-phase" id="hud-phase">Sala I</span>
+  <div class="hud-hearts" id="hud-hearts">
+    <span class="heart" id="h1">❤️</span>
+    <span class="heart" id="h2">❤️</span>
+    <span class="heart" id="h3">❤️</span>
+  </div>
+  <span class="hud-score" id="hud-score">0 pts</span>
+</div>
+
+<!-- ═══════════════ OVERLAY DE TRANSIÇÃO ═══════════════ -->
+<div id="transition-overlay">
+  <div class="lock-spin">⚽</div>
+  <p class="transition-text" id="transition-text">Desbloqueando a próxima sala...</p>
+</div>
+
+<!-- ═══════════════ BOTÃO DE ÁUDIO ═══════════════ -->
+<button id="audio-btn" onclick="toggleAudio()" title="Ligar/desligar música">🔇</button>
+
+<!-- ═══════════════ ÁUDIO (Web Audio API — gerado por código) ═══════════════ -->
+<script src="script.js"></script>
+</body>
+</html>

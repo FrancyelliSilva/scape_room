@@ -1,0 +1,451 @@
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap');
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  :root{
+    /* Paleta Brasil */
+    --verde:#009c3b;
+    --verde-light:#00c44a;
+    --verde-dim:#007a2e;
+    --verde-pale:#d6f5e3;
+    --amarelo:#ffdf00;
+    --amarelo-light:#ffe94d;
+    --amarelo-dim:#ccb200;
+    --amarelo-pale:#fffbe0;
+    --azul:#002776;
+    --azul-light:#003fa8;
+    --azul-dim:#001a50;
+    --azul-pale:#d6dff5;
+    --bg-warm:#f0faf4;
+    --bg-card:#f8fff9;
+    --text-main:#001a0e;
+    --text-mid:#004020;
+    --text-dim:#2d7a4a;
+    --red-err:#c0392b;
+    --green-ok:#009c3b;
+  }
+
+  html,body{
+    width:100%;min-height:100vh;
+    background:var(--bg-warm);
+    font-family:'Nunito',sans-serif;
+    color:var(--text-main);
+    overflow-x:hidden;
+  }
+
+  /* ── TELA ── */
+  .screen{
+    display:none;
+    width:100%;min-height:100vh;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:2rem 1rem;
+    position:relative;
+  }
+  .screen.active{display:flex;}
+
+  /* ── FUNDO COPA DO MUNDO ── */
+  .stone-bg{
+    position:fixed;inset:0;z-index:0;
+    background:
+      radial-gradient(ellipse at 10% 90%,rgba(0,156,59,.18) 0%,transparent 50%),
+      radial-gradient(ellipse at 90% 10%,rgba(255,223,0,.20) 0%,transparent 50%),
+      radial-gradient(ellipse at 50% 50%,rgba(0,39,118,.08) 0%,transparent 65%),
+      linear-gradient(160deg,#f0faf4 0%,#e8f8ef 50%,#f0faf4 100%);
+    pointer-events:none;
+  }
+  /* Losangos decorativos da camisa canarinho */
+  .stone-bg::before{
+    content:'';position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(45deg,rgba(255,223,0,.07) 0px,rgba(255,223,0,.07) 2px,transparent 2px,transparent 28px),
+      repeating-linear-gradient(-45deg,rgba(0,156,59,.05) 0px,rgba(0,156,59,.05) 2px,transparent 2px,transparent 28px);
+    pointer-events:none;
+  }
+
+  /* ── EMOJIS DECORATIVOS Copa do Mundo ── */
+  .flames-row{
+    display:flex;gap:1.4rem;margin-bottom:1.2rem;position:relative;z-index:1;
+    align-items:flex-end;
+  }
+  .flame{
+    font-size:2rem;
+    animation:float-ball 1.8s ease-in-out infinite alternate;
+    display:inline-block;
+  }
+  .flame:nth-child(1){animation-delay:0s;font-size:1.7rem;}
+  .flame:nth-child(2){animation-delay:.5s;font-size:2.3rem;}
+  .flame:nth-child(3){animation-delay:1s;font-size:2rem;}
+  .flame:nth-child(4){animation-delay:.3s;font-size:1.9rem;}
+  .flame:nth-child(5){animation-delay:.7s;font-size:2.1rem;}
+
+  @keyframes float-ball{
+    0%{transform:translateY(0) rotate(-8deg) scale(1);}
+    100%{transform:translateY(-10px) rotate(8deg) scale(1.08);}
+  }
+
+  @keyframes flicker{
+    0%{transform:scaleX(1);}
+    100%{transform:scaleX(.9);}
+  }
+
+  /* ── TÍTULO ── */
+  .main-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(2.5rem,8vw,6rem);
+    font-weight:400;
+    color:var(--azul);
+    text-shadow:3px 3px 0 var(--amarelo),5px 5px 0 rgba(0,156,59,.25);
+    text-align:center;
+    letter-spacing:.08em;
+    line-height:1.05;
+    position:relative;z-index:1;
+  }
+  .sub-title{
+    font-family:'Nunito',sans-serif;
+    font-size:clamp(.9rem,2.2vw,1.15rem);
+    color:var(--verde-dim);
+    text-align:center;
+    margin-top:.4rem;
+    letter-spacing:.25em;
+    font-weight:800;
+    text-transform:uppercase;
+    position:relative;z-index:1;
+  }
+
+  /* ── DIVISOR ORNAMENTAL ── */
+  .ornament{
+    display:flex;align-items:center;gap:1rem;
+    margin:1.2rem 0;width:min(500px,90%);
+    position:relative;z-index:1;
+  }
+  .ornament-line{flex:1;height:3px;background:linear-gradient(to right,transparent,var(--amarelo),transparent);border-radius:2px;}
+  .ornament-center{color:var(--amarelo-dim);font-size:1.5rem;}
+
+  /* ── CAIXA DE LORE ── */
+  .lore-box{
+    max-width:560px;width:90%;
+    border:3px solid var(--amarelo);
+    border-radius:16px;
+    padding:1.5rem 2rem;
+    background:var(--bg-card);
+    color:var(--text-mid);
+    font-size:1rem;
+    font-weight:600;
+    line-height:1.8;
+    text-align:center;
+    position:relative;z-index:1;
+    box-shadow:0 4px 24px rgba(0,156,59,.15),0 1px 4px rgba(0,0,0,.06);
+  }
+  
+
+  /* ── BOTÕES ── */
+  .btn{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1.2rem;
+    letter-spacing:.12em;
+    padding:.85rem 2.5rem;
+    border:none;
+    background:linear-gradient(135deg,var(--verde),var(--verde-dim));
+    color:var(--amarelo);
+    cursor:pointer;
+    border-radius:50px;
+    transition:all .2s;
+    text-transform:uppercase;
+    position:relative;z-index:1;
+    margin-top:1rem;
+    box-shadow:0 4px 16px rgba(0,156,59,.4),0 2px 0 var(--verde-dim);
+  }
+  .btn:hover{
+    background:linear-gradient(135deg,var(--verde-light),var(--verde));
+    box-shadow:0 6px 22px rgba(0,156,59,.55);
+    transform:translateY(-2px);
+  }
+  .btn:active{transform:translateY(0);}
+  .btn.danger{
+    background:linear-gradient(135deg,#c0392b,#962d22);
+    color:#fff;
+    box-shadow:0 4px 16px rgba(192,57,43,.35);
+  }
+  .btn.danger:hover{
+    background:linear-gradient(135deg,#e74c3c,#c0392b);
+    box-shadow:0 6px 22px rgba(192,57,43,.5);
+  }
+
+  /* ── HUD (topo durante o jogo) ── */
+  #hud{
+    position:fixed;top:0;left:0;right:0;
+    display:none;
+    align-items:center;
+    justify-content:space-between;
+    padding:.6rem 1.5rem;
+    background:var(--azul);
+    border-bottom:4px solid var(--amarelo);
+    z-index:100;
+    backdrop-filter:blur(6px);
+  }
+  #hud.visible{display:flex;}
+
+  .hud-phase{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1rem;
+    color:var(--amarelo);
+    letter-spacing:.1em;
+  }
+  .hud-hearts{display:flex;gap:.4rem;align-items:center;}
+  .heart{
+    font-size:1.3rem;
+    transition:all .3s;
+    filter:drop-shadow(0 1px 3px rgba(255,223,0,.5));
+  }
+  .heart.lost{
+    filter:grayscale(1);
+    opacity:.3;
+  }
+  .hud-score{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1rem;
+    color:var(--verde-light);
+    letter-spacing:.1em;
+  }
+
+  /* ── FASE / SALA ── */
+  .room-header{
+    text-align:center;
+    margin-bottom:1.2rem;
+    position:relative;z-index:1;
+    padding-top:4.5rem;
+  }
+  .room-number{
+    font-family:'Nunito',sans-serif;
+    font-size:.75rem;
+    font-weight:800;
+    letter-spacing:.25em;
+    color:var(--verde-dim);
+    text-transform:uppercase;
+  }
+  .room-name{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(1.4rem,3.5vw,2.2rem);
+    color:var(--azul);
+    letter-spacing:.06em;
+    margin:.2rem 0;
+  }
+
+  /* ── PERGUNTA ── */
+  .question-card{
+    max-width:680px;width:92%;
+    background:var(--bg-card);
+    border:3px solid var(--verde-pale);
+    border-top:5px solid var(--verde);
+    border-radius:20px;
+    padding:1.75rem 2rem;
+    position:relative;z-index:1;
+    box-shadow:0 6px 30px rgba(0,156,59,.12),0 1px 4px rgba(0,0,0,.06);
+  }
+  .q-counter{
+    font-size:.75rem;
+    font-weight:800;
+    color:var(--verde-dim);
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    margin-bottom:.75rem;
+  }
+  .q-text{
+    font-size:1.08rem;
+    font-weight:600;
+    line-height:1.75;
+    color:var(--text-main);
+    margin-bottom:1.4rem;
+  }
+
+  /* ── OPÇÕES ── */
+  .options{display:flex;flex-direction:column;gap:.55rem;}
+  .option{
+    padding:.8rem 1.2rem;
+    border:2px solid #c8e8d0;
+    border-radius:12px;
+    background:#fff;
+    color:var(--text-main);
+    cursor:pointer;
+    font-family:'Nunito',sans-serif;
+    font-size:1rem;
+    font-weight:600;
+    transition:all .18s;
+    text-align:left;
+  }
+  .option:hover{
+    border-color:var(--verde);
+    background:var(--verde-pale);
+    color:var(--verde-dim);
+    transform:translateX(4px);
+  }
+  .option.correct{
+    border-color:var(--green-ok);
+    background:rgba(39,174,96,.12);
+    color:#1a7a3c;
+    pointer-events:none;
+    font-weight:700;
+  }
+  .option.wrong{
+    border-color:var(--red-err);
+    background:rgba(192,57,43,.1);
+    color:#962d22;
+    pointer-events:none;
+  }
+  .option.disabled{pointer-events:none;opacity:.55;}
+
+  /* ── FEEDBACK ── */
+  .feedback{
+    margin-top:.9rem;
+    padding:.75rem 1rem;
+    border-radius:12px;
+    font-size:.92rem;
+    font-weight:600;
+    line-height:1.55;
+    display:none;
+  }
+  .feedback.show{display:block;}
+  .feedback.ok{border:2px solid var(--green-ok);background:rgba(39,174,96,.1);color:#1a7a3c;}
+  .feedback.err{border:2px solid var(--red-err);background:rgba(192,57,43,.08);color:#962d22;}
+
+  /* ── BARRA DE PROGRESSO ── */
+  .progress-bar{
+    max-width:680px;width:92%;
+    height:6px;
+    background:rgba(0,156,59,.12);
+    border-radius:6px;
+    margin:.6rem 0;
+    position:relative;z-index:1;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(to right,var(--verde),var(--amarelo));
+    transition:width .5s ease;
+    border-radius:6px;
+  }
+
+  /* ── TELA DE VITÓRIA / DERROTA / FASE CONCLUÍDA ── */
+  .result-icon{font-size:4rem;margin-bottom:1rem;position:relative;z-index:1;}
+  .result-title{
+    font-family:'Pacifico',cursive;
+    font-size:clamp(1.5rem,4vw,2.6rem);
+    color:var(--azul);
+    text-align:center;
+    margin-bottom:.75rem;
+    position:relative;z-index:1;
+  }
+  .result-sub{
+    color:var(--text-mid);
+    text-align:center;
+    font-size:1rem;
+    font-weight:600;
+    max-width:480px;
+    line-height:1.75;
+    position:relative;z-index:1;
+  }
+  .result-stats{
+    display:flex;gap:1rem;margin:1.5rem 0;
+    position:relative;z-index:1;
+    flex-wrap:wrap;justify-content:center;
+  }
+  .stat-chip{
+    padding:.5rem 1.2rem;
+    border:2px solid var(--amarelo);
+    border-radius:50px;
+    font-family:'Nunito',sans-serif;
+    font-size:.85rem;
+    font-weight:800;
+    color:var(--azul);
+    background:var(--amarelo-pale);
+    box-shadow:0 2px 8px rgba(255,223,0,.2);
+  }
+
+  /* ── MAPA DE FASES ── */
+  .phase-map{
+    display:flex;gap:.4rem;align-items:center;
+    margin:1.2rem 0;
+    position:relative;z-index:1;
+    flex-wrap:wrap;justify-content:center;
+  }
+  .phase-node{
+    width:44px;height:44px;
+    border-radius:50%;
+    border:2.5px solid #d4b8a0;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Nunito',sans-serif;
+    font-size:.85rem;
+    font-weight:800;
+    color:#c4a080;
+    background:#fff;
+  }
+  .phase-node.done{
+    border-color:var(--verde);
+    color:var(--verde-dim);
+    background:var(--verde-pale);
+  }
+  .phase-node.active{
+    border-color:var(--amarelo);
+    color:var(--azul);
+    background:var(--amarelo);
+    box-shadow:0 0 0 4px rgba(255,223,0,.3);
+    animation:pulse-amarelo 1.8s ease-in-out infinite;
+  }
+  .phase-connector{
+    width:20px;height:3px;
+    background:var(--verde-pale);
+    border-radius:2px;
+  }
+  @keyframes pulse-amarelo{
+    0%,100%{box-shadow:0 0 0 4px rgba(255,223,0,.3);}
+    50%{box-shadow:0 0 0 8px rgba(255,223,0,.2);}
+  }
+
+  /* ── TRANSIÇÃO DE SALA ── */
+  #transition-overlay{
+    position:fixed;inset:0;z-index:200;
+    background:rgba(240,250,244,.97);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:1.5rem;
+  }
+  #transition-overlay.show{display:flex;}
+  .transition-text{
+    font-family:'Pacifico',cursive;
+    font-size:1.4rem;
+    color:var(--azul);
+    text-align:center;
+  }
+  .lock-spin{
+    font-size:3rem;
+    animation:spin 1.2s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* ── BOTÃO DE ÁUDIO ── */
+  #audio-btn{
+    position:fixed;bottom:1rem;right:1rem;
+    width:44px;height:44px;
+    border-radius:50%;
+    border:2px solid var(--amarelo);
+    background:var(--azul);
+    color:var(--amarelo);
+    cursor:pointer;
+    font-size:1.15rem;
+    display:flex;align-items:center;justify-content:center;
+    z-index:150;
+    transition:all .2s;
+    box-shadow:0 2px 10px rgba(0,39,118,.3);
+  }
+  #audio-btn:hover{background:var(--azul-light);transform:scale(1.08);}
+
+  /* ── RESPONSIVO ── */
+  @media(max-width:500px){
+    .question-card{padding:1.2rem 1rem;}
+    .lore-box{padding:1rem 1.2rem;}
+    .btn{padding:.7rem 1.8rem;font-size:.9rem;}
+  }
